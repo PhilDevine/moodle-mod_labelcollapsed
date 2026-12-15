@@ -18,4 +18,4 @@ Changes in this release
 
 Mobile testing
 --------------
-The development build was tested by the maintainer on iPhone and in the browser App emulator using local Moodle. No additional CSS-specific CORS rule was needed in the emulator after clearing its stored data. Production HTTPS and Android testing remain outstanding. If an older mobile layout persists after upgrading, clear the App cache or reconnect to the site.
+The development build was tested by the maintainer on iPhone and in the browser App emulator using local Moodle. No additional CSS-specific CORS rule was needed in the emulator after clearing its stored data. If an older mobile layout persists after upgrading, clear the App cache or reconnect to the site.
