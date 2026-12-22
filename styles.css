@@ -1,0 +1,406 @@
+/* Clickable section headers */
+.modtype_labelcollapsed .lc_section {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Optional: adjust number badge in title */
+.modtype_labelcollapsed .lc_section span {
+    font-weight: normal;
+}
+
+/* Base arrow icon — medium gray */
+.modtype_labelcollapsed .lc_section::after {
+    font-family: "FontAwesome";
+    font-weight: 400;
+    font: var(--fa-font-solid);
+    font-size: 25px;
+    color: #808080;
+    content: "\f0a9";
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Arrow icon: rotate and change to dark gray when expanded */
+.modtype_labelcollapsed .lc_section.show::after {
+    transform: rotateZ(90deg);
+    color: #333333;
+}
+
+/* Reveal animation for collapsible content (scoped!) */
+.modtype_labelcollapsed .collapse {
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    max-height: 0;
+    display: block !important;
+}
+
+.modtype_labelcollapsed .collapse.show {
+    max-height: 500px;
+}
+
+/* Badge sits next to Moodle's editable title, not inside its link/input. */
+.modtype_labelcollapsed .labelcollapsed-edit-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    row-gap: 4px;
+}
+.modtype_labelcollapsed .labelcollapsed-edit-badge {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    font-weight: bold;
+    padding: 4px 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.modtype_labelcollapsed .labelcollapsed-edit-row .inplaceeditable,
+.modtype_labelcollapsed .labelcollapsed-edit-row .inplaceeditable-form {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+.modtype_labelcollapsed .labelcollapsed-edit-row .inplaceeditable-form input {
+    width: 280px;
+    max-width: 100%;
+    margin: 0;
+}
+
+.modtype_labelcollapsed .lc-enhanced > summary {
+    display: none;
+}
+.modtype_labelcollapsed .lc-preview-body {
+    padding-block: .75rem 0;
+    display: flow-root;
+    overflow-wrap: anywhere;
+}
+.modtype_labelcollapsed .labelcollapsed-edit-row .lc-preview-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    cursor: pointer;
+    gap: 8px;
+}
+.modtype_labelcollapsed .lc-preview-toggle > .lc-preview-arrow {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    line-height: 1;
+    color: #808080;
+    transform-origin: center;
+    transition: transform .2s ease, color .2s ease;
+}
+.modtype_labelcollapsed .lc-preview-arrow::before {
+    content: "\f0a9";
+    font-family: "FontAwesome";
+    font: var(--fa-font-solid, 900 25px "FontAwesome");
+    font-size: 25px;
+    line-height: 1;
+}
+.modtype_labelcollapsed .lc-preview-toggle[aria-expanded="true"] > .lc-preview-arrow {
+    transform: rotate(90deg);
+    color: #333;
+}
+@media (prefers-reduced-motion: reduce) {
+    .modtype_labelcollapsed .lc-preview-toggle > .lc-preview-arrow {
+        transition: none;
+    }
+}
+
+/* Preserve Moodle's own grid columns and dropdown parent. */
+.modtype_labelcollapsed .activity-grid > .activity-altcontent:has(details.lc-preview) {
+    min-width: 0;
+}
+
+/* Live view: the heading and panel participate separately in the grid.
+   Native status elements keep their DOM parents and their event handlers.
+   All other metadata flows between the heading and the expanded panel. */
+.modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc_section) {
+    display: grid;
+    grid-template: auto / minmax(0, 1fr) minmax(0, max-content) minmax(0, max-content) minmax(0, max-content);
+    width: 100%;
+    min-width: 0;
+    grid-auto-flow: row;
+    grid-auto-rows: auto;
+}
+.modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc_section) > * {
+    grid-area: auto / 1 / auto / -1;
+    min-width: 0;
+    order: 0;
+}
+.modtype_labelcollapsed .activity-grid > .activity-altcontent:has(h5.lc_section),
+.modtype_labelcollapsed .activity-grid > .activity-altcontent div:has(h5.lc_section):has(.lc-content-inner) {
+    display: contents;
+}
+.modtype_labelcollapsed .activity-grid > .activity-altcontent h5.lc_section {
+    grid-area: 1 / 1 / 2 / 2;
+    justify-self: start;
+    align-self: center;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    margin: 0 !important;
+}
+.modtype_labelcollapsed .activity-grid > .activity-altcontent h5.lc_section::after {
+    flex-shrink: 0;
+}
+.modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc_section) >
+    :is(.activity-visibility, .activity-badges, .activity-availability, [data-region="visibility"], [data-region="activity-visibility"]) {
+    order: -1;
+    justify-self: start;
+}
+.modtype_labelcollapsed .activity-grid > .activity-altcontent .collapse[id^="lcc"] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: 10;
+    min-width: 0;
+}
+.modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc_section) > .activity-actions {
+    grid-area: 1 / 4 / 2 / 5;
+}
+.modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc_section) > .activity-groupmode {
+    grid-area: 1 / 2 / 2 / 3;
+}
+@media (min-width: 576px) {
+    .modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc_section) > .activity-completion {
+        grid-area: 1 / 3 / 2 / 4;
+        justify-self: end;
+        align-self: center !important;
+    }
+}
+@media (max-width: 575.98px) {
+    .modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc_section) > .activity-completion {
+        order: 20;
+        width: 100%;
+    }
+}
+
+/* Keep spacing inside the animated panel so it is clipped together with
+ * the content on close, without leaving padding on the collapsed panel. */
+.modtype_labelcollapsed .collapse[id^="lcc"] > .lc-content-inner {
+    padding-top: .75rem;
+    display: flow-root;
+}
+
+/* Remove only the course card separator, preserving authored content. */
+.modtype_labelcollapsed .activity-altcontent:has(.lc-preview, .lc_section),
+.modtype_labelcollapsed .activity-description:has(.lc-preview, .lc_section),
+.modtype_labelcollapsed .description:has(.lc-preview, .lc_section) {
+    border-top: 0 !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+.modtype_labelcollapsed .activity-altcontent:has(.lc-preview, .lc_section) > .no-overflow {
+    border-top: 0 !important;
+}
+.modtype_labelcollapsed h5.lc_section[data-target] {
+    margin-bottom: 0 !important;
+}
+
+/* Mouse selection should not duplicate Moodle's outer activity outline.
+ * Preserve the native focus indication for keyboard navigation. */
+.modtype_labelcollapsed .labelcollapsed-edit-row .lc-preview-toggle:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+}
+.modtype_labelcollapsed .labelcollapsed-edit-row .lc-preview-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+/* Animate the inner clip while details remains open; padding is clipped too. */
+.modtype_labelcollapsed .lc-preview-clip {
+    overflow: hidden;
+    display: flow-root;
+}
+.modtype_labelcollapsed .lc-preview-toggle > .lc-preview-arrow {
+    transition-duration: .3s;
+}
+@media (prefers-reduced-motion: reduce) {
+    .modtype_labelcollapsed .lc-preview-toggle > .lc-preview-arrow {
+        transition: none;
+    }
+}
+
+/* Keep the edit action below floated media within the animated preview. */
+.modtype_labelcollapsed .lc-preview .lc-edit-footer {
+    clear: both;
+    padding-top: .75rem;
+    text-align: start;
+}
+.modtype_labelcollapsed .lc-edit-footer a.lc-edit-content {
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+    padding: .25rem .75rem;
+    border: 1px solid #a5caeb;
+    border-radius: 999px;
+    background-color: #eef6ff;
+    color: #145b93;
+    font-size: .875rem;
+    line-height: 1.4;
+    font-weight: 500;
+    text-decoration: none;
+}
+.modtype_labelcollapsed .lc-edit-footer a.lc-edit-content:hover,
+.modtype_labelcollapsed .lc-edit-footer a.lc-edit-content:focus-visible {
+    background-color: #dceeff;
+    border-color: #3979ad;
+    color: #104675;
+    text-decoration: underline;
+}
+
+/* Use the theme's responsive h5 typography without changing the pencil or form. */
+.modtype_labelcollapsed .labelcollapsed-edit-row .lc-preview-toggle.h5 {
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+.modtype_labelcollapsed .labelcollapsed-edit-row .lc-preview-toggle.h5 .instancename {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+}
+.modtype_labelcollapsed .labelcollapsed-edit-row .labelcollapsed-edit-badge.h5 {
+    margin: 0;
+    margin-inline-end: 4.8px;
+    font-weight: bold;
+}
+
+/* Suppress the duplicate preview and marker before the AMD module runs. */
+.modtype_labelcollapsed .lc-preview-tools[hidden],
+.modtype_labelcollapsed details.lc-preview > summary[hidden] {
+    display: none !important;
+}
+.modtype_labelcollapsed details.lc-preview > summary[hidden]::-webkit-details-marker {
+    display: none;
+}
+
+/* Keep the prefix beside the title. Wrap words inside the remaining width. */
+@media (max-width: 767.98px) {
+    .modtype_labelcollapsed .labelcollapsed-edit-row:not(:has(.inplaceeditable-form)) {
+        flex-wrap: nowrap;
+        min-width: 0;
+        max-width: 100%;
+        column-gap: 8px;
+    }
+    .modtype_labelcollapsed .labelcollapsed-edit-row .labelcollapsed-edit-badge.h5,
+    .modtype_labelcollapsed h5.lc_section > .lc-live-badge {
+        max-width: 35%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        margin-inline-end: 0 !important;
+    }
+    .modtype_labelcollapsed .labelcollapsed-edit-row .lc-preview-toggle.h5,
+    .modtype_labelcollapsed .labelcollapsed-edit-row .lc-preview-toggle .instancename,
+    .modtype_labelcollapsed h5.lc_section {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+    .modtype_labelcollapsed .lc_section::after {
+        flex-shrink: 0;
+    }
+}
+
+/* Short portrait rows need room for Moodle's pencil and action menu. */
+@media (max-width: 575.98px) and (orientation: portrait) {
+    .modtype_labelcollapsed .labelcollapsed-edit-row:not(:has(.inplaceeditable-form)),
+    .modtype_labelcollapsed .labelcollapsed-edit-row .lc-preview-toggle.h5,
+    .modtype_labelcollapsed h5.lc_section {
+        gap: .3125rem;
+    }
+    .modtype_labelcollapsed .labelcollapsed-edit-row .lc-preview-toggle.h5,
+    .modtype_labelcollapsed h5.lc_section,
+    .modtype_labelcollapsed:has(.lc-preview-tools) .activityname .instancename {
+        font-size: 1rem;
+        line-height: 1.25;
+    }
+    .modtype_labelcollapsed .labelcollapsed-edit-row .labelcollapsed-edit-badge.h5,
+    .modtype_labelcollapsed h5.lc_section > .lc-live-badge {
+        font-size: .9375rem;
+        line-height: 1.25;
+        padding: 3px 4px !important;
+    }
+    .modtype_labelcollapsed .lc-preview-toggle > .lc-preview-arrow {
+        width: 1.125rem;
+        height: 1.125rem;
+        flex-basis: 1.125rem;
+    }
+    .modtype_labelcollapsed .lc-preview-arrow::before,
+    .modtype_labelcollapsed h5.lc_section::after {
+        font-size: 1.125rem;
+    }
+}
+
+/* Preserve Moodle's existing badge margins and add space only for a populated row. */
+.modtype_labelcollapsed .activity-grid > .activity-badges:has(.dropdown, .badge, .badge-pill) {
+    padding-top: 4px;
+}
+
+/* Browser live view: protect the title and badge without JavaScript. */
+.modtype_labelcollapsed h5.lc_section > .lc-live-badge {
+    flex: 0 0 auto;
+    max-width: none;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+.modtype_labelcollapsed h5.lc_section > .lc-live-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-weight: inherit;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+/* Give the heading a full row if native actions are present in live view.
+   Keep those controls in their original DOM containers. */
+.modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc_section):has(> .activity-actions:not(:empty)) > .activity-altcontent h5.lc_section {
+    grid-column: 1 / -1;
+}
+.modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc_section):has(> .activity-actions:not(:empty)) > :is(.activity-actions, .activity-groupmode, .activity-completion) {
+    grid-area: auto / 1 / auto / -1;
+    justify-self: start;
+}
+
+
+/* Login-as sessions: use a simpler grid with a dedicated flexible title track.
+   Do not change normal student, editing or mobile app layouts. */
+.modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc-loggedinas) {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+.modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc-loggedinas) >
+    :is(.activity-actions, .activity-groupmode, .activity-completion) {
+    grid-area: auto / 1 / auto / -1;
+    justify-self: start;
+}
+.modtype_labelcollapsed .activity-grid > .activity-altcontent h5.lc-loggedinas {
+    grid-area: 1 / 1 / 2 / 2;
+    width: max-content;
+    max-width: 100%;
+    overflow-wrap: normal;
+}
+.modtype_labelcollapsed h5.lc-loggedinas > .lc-live-title {
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+@media (min-width: 576px) {
+    .modtype_labelcollapsed .activity-grid:has(> .activity-altcontent h5.lc-loggedinas) > .activity-completion {
+        grid-area: 1 / 2 / 2 / 3;
+        justify-self: end;
+        width: auto;
+    }
+}
+@media (max-width: 575.98px) {
+    .modtype_labelcollapsed .activity-grid > .activity-altcontent h5.lc-loggedinas {
+        grid-column: 1 / -1;
+    }
+}

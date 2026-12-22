@@ -1,0 +1,13 @@
+<div class="lc-preview-tools" hidden>
+    {{#labelsection}}<span class="labelcollapsed-edit-badge h5" style="background-color:{{sectionbgcolor}};color:{{sectioncolor}}">{{labelsection}}</span>{{/labelsection}}
+</div>
+<details class="lc-preview" id="lc-preview-{{cmid}}">
+    <summary hidden>{{name}}</summary>
+    <div class="lc-preview-clip"><div class="lc-preview-body">{{{intro}}}
+        {{#editurl}}
+        <div class="lc-edit-footer">
+            <a class="lc-edit-content" href="{{editurl}}" aria-label="{{#str}}editcontent, mod_labelcollapsed{{/str}} – {{name}}">{{#str}}editcontent, mod_labelcollapsed{{/str}}</a>
+        </div>
+        {{/editurl}}
+    </div></div>
+</details>
